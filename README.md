@@ -16,5 +16,5 @@ See [`docs/Hardware-Map.md`](docs/Hardware-Map.md) for the full pinout, power di
 ## Repository Layout
 
 - `docs/` — hardware documentation
-- `firware/` — firmware (ESP32-C3 ROS node)
+- `firmware/` — ESP-IDF firmware (self-test CLI; micro-ROS node planned)
 - `hardware/` — board schematics / PCB files

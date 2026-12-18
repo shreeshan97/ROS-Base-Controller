@@ -22,8 +22,8 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 | :--- | :--- | :--- |
 | 3V3 | Power out | IMU VCC, TB6612 VCC, encoder pull-ups |
 | GND | Ground | Common GND bus |
-| GPIO0 | Left encoder A | Left motor encoder A |
-| GPIO1 | Left encoder B | Left motor encoder B |
+| GPIO0 | Right encoder A | Right motor encoder A |
+| GPIO1 | Right encoder B | Right motor encoder B |
 | GPIO2 | WS2812 DIN | WS2812 data in |
 | GPIO3 | TB6612 PWMB | TB6612 PWMB |
 | GPIO4 | TB6612 PWMA | TB6612 PWMA |
@@ -33,8 +33,8 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 | GPIO8 | I2C SDA | IMU SDA |
 | GPIO9 | I2C SCL | IMU SCL |
 | GPIO10 | TB6612 BIN2 | TB6612 BIN2 |
-| GPIO20 | Right encoder B | Right motor encoder B |
-| GPIO21 | Right encoder A | Right motor encoder A |
+| GPIO20 | Left encoder B | Left motor encoder B |
+| GPIO21 | Left encoder A | Left motor encoder A |
 | 5V (VB / VBUS) | Power in | **PD 5V output → diode → VB pin** |
 | USB-C | Programming/Debug | Host PC (data only, or power if PD board absent) |
 
@@ -73,8 +73,8 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 | Motor − | TB6612 AO2 |
 | Encoder VCC | 3V3 |
 | Encoder GND | Common GND |
-| Encoder A | ESP32 GPIO0 |
-| Encoder B | ESP32 GPIO1 |
+| Encoder A | ESP32 GPIO21 |
+| Encoder B | ESP32 GPIO20 |
 
 > Encoder A/B have external pull-up resistors to 3V3.
 
@@ -88,8 +88,8 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 | Motor − | TB6612 BO2 |
 | Encoder VCC | 3V3 |
 | Encoder GND | Common GND |
-| Encoder A | ESP32 GPIO21 |
-| Encoder B | ESP32 GPIO20 |
+| Encoder A | ESP32 GPIO0 |
+| Encoder B | ESP32 GPIO1 |
 
 > Encoder A/B have external pull-up resistors to 3V3.
 
@@ -108,7 +108,7 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 
 ---
 
-## Module 6: SmartElex 9DoF IMU
+## Module 6: SmartElex 9DoF IMU (ISM330DHCX + MMC5983MA)
 
 | IMU Pin | Function | Connects To |
 | :--- | :--- | :--- |
@@ -116,6 +116,10 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 | GND | Ground | Common GND |
 | SDA | I2C data | ESP32 GPIO8 |
 | SCL | I2C clock | ESP32 GPIO9 |
+
+> On-board devices: ST **ISM330DHCX** at I2C address **0x6B** (WHO_AM_I
+> 0x0F = 0x6B) and Memsic **MMC5983MA** magnetometer at **0x30**
+> (product ID 0x2F = 0x30).
 
 > GPIO8/GPIO9 are strapping pins; verify the IMU's I2C pull-ups do not conflict with boot requirements (GPIO8 and GPIO9 must not both be low at power-on).
 
@@ -138,8 +142,8 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 
 | GPIO | Assignment | Strapping? |
 | :--- | :--- | :--- |
-| 0 | Left encoder A | No |
-| 1 | Left encoder B | No |
+| 0 | Right encoder A | No |
+| 1 | Right encoder B | No |
 | 2 | WS2812 DIN | **Yes** (pull-up recommended) |
 | 3 | TB6612 PWMB | No |
 | 4 | TB6612 PWMA | No |
@@ -149,8 +153,8 @@ The 5V rail is sourced from a **USB-PD trigger board** (not directly from the ES
 | 8 | IMU SDA | **Yes** |
 | 9 | IMU SCL | **Yes** (pull-up recommended) |
 | 10 | TB6612 BIN2 | No |
-| 20 | Right encoder B | No (UART0 RX) |
-| 21 | Right encoder A | No (UART0 TX) |
+| 20 | Left encoder B | No (UART0 RX) |
+| 21 | Left encoder A | No (UART0 TX) |
 
 **Reserved/Unused**: GPIO18/19 (USB), GPIO12–17 (Flash), GPIO11 (not broken out).
 

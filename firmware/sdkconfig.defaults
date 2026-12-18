@@ -1,0 +1,5 @@
+# Console over USB Serial/JTAG (GPIO18/19) so GPIO20/21 remain free for the
+# right encoder (UART0 RX/TX by default on ESP32-C3).
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_FREERTOS_HZ=1000
